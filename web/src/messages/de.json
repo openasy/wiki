@@ -9,6 +9,8 @@
     "members": "Mitglieder",
     "signIn": "Anmeldung",
     "apiTokens": "API-Tokens",
+    "auditLog": "Audit-Protokoll",
+    "backups": "Sicherungen",
     "account": "Konto"
   },
   "auth": {
@@ -22,7 +24,11 @@
     "signin": "Anmeldung",
     "signinDetail": "Wie man sich anmeldet: mit Passwort oder über Ihren Identitätsanbieter, dessen Gruppen die Bereiche bestimmen.",
     "tokens": "API-Tokens",
-    "tokensDetail": "Tokens für Skripte, jeweils mit einer Rolle in jedem Bereich und einem Ablaufdatum."
+    "tokensDetail": "Tokens für Skripte, jeweils mit einer Rolle in jedem Bereich und einem Ablaufdatum.",
+    "audit-log": "Audit-Protokoll",
+    "audit-logDetail": "Wer was getan hat und was abgelehnt wurde.",
+    "backups": "Sicherungen",
+    "backupsDetail": "Kopien der Datenbank dieses Produkts und wie man eine wiederherstellt."
   },
   "file": {
     "notApplied": "Die Einstellungsdatei ist nicht übernommen: Die letzte gültige Fassung bleibt, bis sie korrigiert ist"

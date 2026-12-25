@@ -9,6 +9,8 @@
     "members": "Üyeler",
     "signIn": "Giriş",
     "apiTokens": "API anahtarları",
+    "auditLog": "Denetim kaydı",
+    "backups": "Yedekler",
     "account": "Hesap"
   },
   "auth": {
@@ -22,7 +24,11 @@
     "signin": "Giriş",
     "signinDetail": "İnsanların nasıl giriş yaptığı: şifreyle ya da grupları alanları belirleyen kimlik sağlayıcınız üzerinden.",
     "tokens": "API anahtarları",
-    "tokensDetail": "Betikler için anahtarlar, her biri her alanda tek bir rol ve bir son kullanma tarihiyle."
+    "tokensDetail": "Betikler için anahtarlar, her biri her alanda tek bir rol ve bir son kullanma tarihiyle.",
+    "audit-log": "Denetim kaydı",
+    "audit-logDetail": "Kim ne yaptı ve ne reddedildi.",
+    "backups": "Yedekler",
+    "backupsDetail": "Bu ürünün veritabanı kopyaları ve geri yükleme."
   },
   "file": {
     "notApplied": "Ayar dosyası uygulanmadı: düzeltilene kadar son geçerli sürüm kullanılıyor"

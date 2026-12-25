@@ -13,9 +13,34 @@ import {
   useThemePreference,
   type ProductId,
 } from "@openasy/ui";
-import { AccountSettings, AuthGate, MembersSettings, SignInSettings, TokensSettings, useAccountMenu, useAuth, useInstallBrand } from "@openasy/auth/react";
+import {
+  AccountSettings,
+  AuditLog,
+  AuthGate,
+  BackupsSettings,
+  MembersSettings,
+  SignInSettings,
+  TokensSettings,
+  useAccountMenu,
+  useAuth,
+  useInstallBrand,
+} from "@openasy/auth/react";
 import colophon from "virtual:openasy-colophon";
-import { BookOpen, Clock, FileCheck, FileText, KeyRound, LogIn, LogOut, Plug, Settings as SettingsIcon, UserRound, Users } from "lucide-react";
+import {
+  BookOpen,
+  Clock,
+  DatabaseBackup,
+  FileCheck,
+  FileText,
+  KeyRound,
+  LogIn,
+  LogOut,
+  Plug,
+  ScrollText,
+  Settings as SettingsIcon,
+  UserRound,
+  Users,
+} from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import type { ProductLink, SearchResult, Settings, Space, Summary } from "./api.ts";
 import { Notice, useApi } from "./common.tsx";
@@ -28,7 +53,7 @@ import { IntegrationsPage, SettingsFilePage } from "./settings.tsx";
 // The editor (TipTap) loads when a page is first edited, so reading stays light.
 const EditorPage = lazy(() => import("./editor.tsx").then((m) => ({ default: m.EditorPage })));
 
-const PAGES = ["stale", "policies", "integrations", "settings", "account", "members", "signin", "tokens"] as const;
+const PAGES = ["stale", "policies", "integrations", "settings", "account", "members", "signin", "tokens", "audit-log", "backups"] as const;
 type Route =
   | { page: "home" | (typeof PAGES)[number] }
   | { page: "space"; key: string }
@@ -47,7 +72,7 @@ function parseRoute(path: string): Route {
 }
 
 /** Account, Members, Sign-in and API tokens: the screens come from @openasy/auth. */
-function AuthSettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" }) {
+function AuthSettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" | "audit-log" | "backups" }) {
   const t = useT();
   const { signOut, can } = useAuth();
   if (page !== "account" && !can("admin")) return <EmptyState title={t("auth.adminsOnly")}>{t("auth.askAnAdmin")}</EmptyState>;
@@ -64,7 +89,19 @@ function AuthSettingsPage({ page }: { page: "account" | "members" | "signin" | "
           )
         }
       />
-      {page === "account" ? <AccountSettings /> : page === "members" ? <MembersSettings /> : page === "signin" ? <SignInSettings /> : <TokensSettings />}
+      {page === "account" ? (
+        <AccountSettings />
+      ) : page === "members" ? (
+        <MembersSettings />
+      ) : page === "signin" ? (
+        <SignInSettings />
+      ) : page === "tokens" ? (
+        <TokensSettings />
+      ) : page === "audit-log" ? (
+        <AuditLog />
+      ) : (
+        <BackupsSettings />
+      )}
     </>
   );
 }
@@ -153,6 +190,8 @@ function Product() {
           { id: "members", label: t("nav.members"), icon: Users },
           { id: "signin", label: t("nav.signIn"), icon: LogIn },
           { id: "tokens", label: t("nav.apiTokens"), icon: KeyRound },
+          { id: "audit-log", label: t("nav.auditLog"), icon: ScrollText },
+          { id: "backups", label: t("nav.backups"), icon: DatabaseBackup },
         ]
       : []),
     { id: "account", label: t("nav.account"), icon: UserRound },
@@ -186,7 +225,12 @@ function Product() {
           </Callout>
         )}
         {notice && <Notice>{notice.text}</Notice>}
-        {route.page === "account" || route.page === "members" || route.page === "signin" || route.page === "tokens" ? (
+        {route.page === "account" ||
+        route.page === "members" ||
+        route.page === "signin" ||
+        route.page === "tokens" ||
+        route.page === "audit-log" ||
+        route.page === "backups" ? (
           <AuthSettingsPage page={route.page} />
         ) : !spaces || !settings?.config ? (
           <PageHeader title={t("loading")} />

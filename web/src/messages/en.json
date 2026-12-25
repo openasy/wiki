@@ -9,6 +9,8 @@
     "members": "Members",
     "signIn": "Sign-in",
     "apiTokens": "API tokens",
+    "auditLog": "Audit log",
+    "backups": "Backups",
     "account": "Account"
   },
   "auth": {
@@ -22,7 +24,11 @@
     "signin": "Sign-in",
     "signinDetail": "How people sign in: with a password, or through your identity provider, whose groups decide the spaces.",
     "tokens": "API tokens",
-    "tokensDetail": "Tokens for scripts, each with one role in every space and an expiry."
+    "tokensDetail": "Tokens for scripts, each with one role in every space and an expiry.",
+    "audit-log": "Audit log",
+    "audit-logDetail": "Who did what, and what was refused.",
+    "backups": "Backups",
+    "backupsDetail": "Copies of this product's database, and how to restore one."
   },
   "file": {
     "notApplied": "The settings file is not applied: the last good version stays until it is fixed"
